@@ -34,6 +34,7 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 //const tittel = document.getElementById("tittel");
 //console.log(tittel);
 
+
 // Oppgaver:
 // a) Last siden på nytt. Sjekk at konsollen viser <h1 id="tittel">.
 // b) Finn avsnittet med id="info", lagre det i variabelen infoElement
@@ -41,11 +42,10 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 //
 // Sjekk: Konsollen viser <p id="info">. Står det null, er id-en skrevet feil.
 
-
-
-
+const infoElement = document.getElementById("info");
+console.log(infoElement);
 // ---------- Oppgave 2: Endre tekst ----------
-// Byggekloss: element.textContent = "..."
+//Byggekloss: tittel.textContent = "Hei!"
 //
 // Bytter ut teksten i et element. Du kan skrive teksten direkte,
 // eller bruke en variabel som allerede inneholder tekst.
@@ -64,11 +64,12 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 // b) Sett teksten i infoElement til innholdet i variabelen info.
 //
 // Sjekk: Overskriften viser «BreiLAN», og under står teksten om LAN-partyet.
-
-
 tittel.textContent = navn;
-const  infoElement= document.getElementById("info");
 infoElement.textContent = info;
+
+//tittel.textContent = navn;
+//const  infoElement= document.getElementById("info");
+//infoElement.textContent = info;
 
 
 // ---------- Oppgave 3: Endre utseende ----------
@@ -81,7 +82,8 @@ infoElement.textContent = info;
 // Oppgaver:
 // a) Gi tittel en farge.
 // b) Gi infoElement en bakgrunnsfarge.
-
+tittel.style.color = "green";
+infoElement.style.background = "blue";
 
 
 // ---------- Oppgave 4: Reagere på et klikk ----------
@@ -89,10 +91,11 @@ infoElement.textContent = info;
 // Koden inni funksjonen kjøres hver gang knappen blir klikket.
 //
 // Eksempel:
-// const fargeKnapp = document.getElementById("fargeKnapp");
-// fargeKnapp.addEventListener("click", function () {
-//   console.log("Du klikket på knappen!");
-// });
+const fargeKnapp = document.getElementById("fargeKnapp");
+fargeKnapp.addEventListener("click", function () {
+   console.log("Du klikket på knappen!");
+     tittel.style.color = "red";
+ });
 //
 // Oppgave:
 // Fjern // foran eksempelet og klikk på «Bytt farge».
@@ -111,8 +114,6 @@ infoElement.textContent = info;
 // Sjekk: Tittelen bytter farge når du klikker.
 
 
-
-
 // ---------- Oppgave 6: Telle klikk ----------
 // Nå skal vi se på en variabel som endres ved klikk.
 // Variabelen lages utenfor funksjonen. Ellers starter den på 0 ved hvert klikk.
@@ -129,7 +130,15 @@ infoElement.textContent = info;
 //
 // Sjekk: Tre klikk gir «3 har sagt at de kommer.»
 
+const kommerKnapp = document.getElementById("kommerKnapp");
+const antallDeltakere = document.getElementById("antallDeltakere");
 
+let antall = 0;
+
+kommerKnapp.addEventListener("click", function () {
+  antall = antall + 1;
+  antallDeltakere.textContent = antall;
+});
 
 // ---------- Oppgave 7: Lese det brukeren skriver ----------
 // Byggekloss: felt.value
@@ -177,19 +186,24 @@ infoElement.textContent = info;
 // a) Finn id="spill" og lagre det i variabelen spillListe.
 // b) Legg til «Minecraft» i lista, som i eksempelet.
 // c) Legg til «Rocket League» på samme måte.
-
-
+const spillListe = document.getElementById("spill");
+const li = document.createElement("li");
+li.textContent = "Minecraft";
+spillListe.appendChild(li);
+const li2 = document.createElement("li");
+li2.textContent = "Rocket League";
+spillListe.appendChild(li2);
 
 
 // ---------- Oppgave 10: Lister med en løkke ----------
 // Her setter du sammen oppgave 9 og for-løkken. Løkka lager ett <li> per spill.
 //
 // Eksempel:
-// for (let i = 0; i < spill.length; i++) {
-//   const li = document.createElement("li");
-//   li.textContent = spill[i];
-//   spillListe.appendChild(li);
-// }
+ for (let i = 0; i < spill.length; i++) {
+   const li = document.createElement("li");
+   li.textContent = spill[i];
+   spillListe.appendChild(li);
+ }
 //
 // Oppgaver:
 // a) Kommenter ut b) og c) fra oppgave 9, og bruk løkka i stedet.
@@ -197,5 +211,13 @@ infoElement.textContent = info;
 // c) Vis «4 lag er påmeldt» i id="antallLag". Bruk lag.length.
 //
 // Sjekk: Siden viser fem spill, fire lag og «4 lag er påmeldt».
+const lagListe = document.getElementById("lag");
 
+for (let i = 0; i < lag.length; i++) {
+  const li = document.createElement("li");
+  li.textContent = lag[i];
+  lagListe.appendChild(li);
+}
+const antallLag = document.getElementById("antallLag");
+antallLag.textContent = lag.length + " lag er påmeldt";
 
