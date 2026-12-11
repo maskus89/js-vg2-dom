@@ -40,30 +40,30 @@ function oppdaterSkjerm() {
 
 // ---------- Oppgave 1: Klikk for å bake ----------
 // Eksempel:
-// bolleKnapp.addEventListener("click", function () {
-//   boller = boller + 1;
-//   // kall oppdaterSkjerm() her
-// });
+ bolleKnapp.addEventListener("click", function () {
+   boller = boller + 1;
+   oppdaterSkjerm();
+});
 //
 // Oppgaver:
 // a) Fjern // foran eksempelet og fyll inn det som mangler.
 //
-// Sjekk: Tallet under bollen øker ved hvert klikk.
+//Sjekk: Tallet under bollen øker ved hvert klikk.
 
 
 
 // ---------- Oppgave 2: Kjøp en bakerlærling ----------
 // Eksempel:
-// kjopBakerKnapp.addEventListener("click", function () {
-//   if (boller >= bakerPris) {
-//     boller = boller - bakerPris;
-//     bakere = bakere + 1;
-//     oppdaterSkjerm();
-//   } else {
-//     // vis meldingen her
-//   }
-// });
-//
+kjopBakerKnapp.addEventListener("click", function () {
+   if (boller >= bakerPris) {
+     boller = boller - bakerPris;
+     bakere = bakere + 1;
+     oppdaterSkjerm();
+   } else {
+    melding.textContent = "Du har ikke nok boller";
+     }
+ });
+
 // Oppgaver:
 // a) Fjern // foran eksempelet.
 // b) Vis «Du har ikke nok boller.» i melding når spilleren har for få boller.
@@ -77,11 +77,11 @@ function oppdaterSkjerm() {
 // setInterval kjører koden inni på nytt og på nytt, her hvert sekund (1000 ms).
 //
 // Eksempel:
-// setInterval(function () {
-//   boller = boller + regnPerSekund();
-//   // kall oppdaterSkjerm() her
-// }, 1000);
-//
+setInterval(function () {
+     boller = boller + regnPerSekund();
+    oppdaterSkjerm();
+ }, 1000);
+
 // Oppgaver:
 // a) Fjern // foran eksempelet og fyll inn det som mangler.
 //
@@ -95,7 +95,15 @@ function oppdaterSkjerm() {
 // ---------- Oppgave 4: Kjøp en steinovn ----------
 // Oppgaver:
 // a) Gjør som i oppgave 2, men med kjopOvnKnapp, ovnPris og ovner.
-//
+kjopOvnKnapp.addEventListener("click", function () {
+   if (boller >= ovnPris) {
+     boller = boller - ovnPris;
+     ovner = ovner + 1;
+     oppdaterSkjerm();
+   } else {
+    melding.textContent = "Du har ikke nok boller";
+     }
+ });
 // Sjekk: 2 bakere og 1 ovn gir 7 boller per sekund.
 
 
